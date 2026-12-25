@@ -42,7 +42,8 @@ def _dng_validate():
     elif system == "Linux":
         names = ["dng_validate_linux"]
     else:
-        names = ["dng_validate"]                 # macOS
+        raise OSError("The conversion of DNG files runs on Windows and Linux only. "
+                      "On a Mac, do this step in Google Colab.")
     for name in names:
         exe = os.path.join(folder, name)
         if os.path.isfile(exe):
